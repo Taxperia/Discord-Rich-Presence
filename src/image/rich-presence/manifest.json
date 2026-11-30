@@ -333,6 +333,66 @@
       "assetKey": "cobol",
       "outlineAssetKey": "cobol-outline",
       "logoAssetKey": "cobol-logo"
+    },
+    "astro": {
+      "name": "Astro",
+      "assetKey": "astro",
+      "outlineAssetKey": "astro-outline",
+      "logoAssetKey": "astro-logo"
+    },
+    "elm": {
+      "name": "Elm",
+      "assetKey": "elm",
+      "outlineAssetKey": "elm-outline",
+      "logoAssetKey": "elm-logo"
+    },
+    "gdscript": {
+      "name": "GDScript",
+      "assetKey": "gdscript",
+      "outlineAssetKey": "gdscript-outline",
+      "logoAssetKey": "gdscript-logo"
+    },
+    "gleam": {
+      "name": "Gleam",
+      "assetKey": "gleam",
+      "outlineAssetKey": "gleam-outline",
+      "logoAssetKey": "gleam-logo"
+    },
+    "haxe": {
+      "name": "Haxe",
+      "assetKey": "haxe",
+      "outlineAssetKey": "haxe-outline",
+      "logoAssetKey": "haxe-logo"
+    },
+    "matlab": {
+      "name": "MATLAB",
+      "assetKey": "matlab",
+      "outlineAssetKey": "matlab-outline",
+      "logoAssetKey": "matlab-logo"
+    },
+    "nix": {
+      "name": "Nix",
+      "assetKey": "nix",
+      "outlineAssetKey": "nix-outline",
+      "logoAssetKey": "nix-logo"
+    },
+    "prisma": {
+      "name": "Prisma Schema",
+      "assetKey": "prisma",
+      "outlineAssetKey": "prisma-outline",
+      "logoAssetKey": "prisma-logo"
+    },
+    "prolog": {
+      "name": "Prolog",
+      "assetKey": "prolog",
+      "outlineAssetKey": "prolog-outline",
+      "logoAssetKey": "prolog-logo"
+    },
+    "racket": {
+      "name": "Racket",
+      "assetKey": "racket",
+      "outlineAssetKey": "racket-outline",
+      "logoAssetKey": "racket-logo"
     }
   },
   "extensions": {
@@ -401,7 +461,16 @@
     "vb": "vb",
     "cr": "crystal",
     "cob": "cobol",
-    "cbl": "cobol"
+    "cbl": "cobol",
+    "astro": "astro",
+    "elm": "elm",
+    "gd": "gdscript",
+    "gleam": "gleam",
+    "hx": "haxe",
+    "nix": "nix",
+    "prisma": "prisma",
+    "prolog": "prolog",
+    "rkt": "racket"
   },
   "editors": {
     "vscode": {
@@ -421,6 +490,74 @@
     }
   },
   "assets": {
+    "astro": {
+      "path": "default/astro.png",
+      "sha256": "2403c2c6e9edd89de9144cedc58eb0a7912c5dc74ce417a7dbfaad2ffd94527a"
+    },
+    "astro-card": {
+      "path": "card/astro.png",
+      "sha256": "8d0206a92a76227a492ebfda774d190eb5ad54b6f94316717eae9702df1e6924"
+    },
+    "astro-card-cursor": {
+      "path": "editors/cursor/card/astro.png",
+      "sha256": "bf6c7e517d8a80700622108a79dcedfb4917104517108f72b9481b7ec21e8453"
+    },
+    "astro-card-taxcode": {
+      "path": "editors/taxcode/card/astro.png",
+      "sha256": "eeb5a43f2270e7a48e09658968338aa4f3b11cee69bd229bf024384b3702945b"
+    },
+    "astro-card-vscode": {
+      "path": "editors/vscode/card/astro.png",
+      "sha256": "0840e7f58821f4a4c41ddd61178969dc4ac72cfd5b693c7b6cf9dbb2824dbc08"
+    },
+    "astro-cursor": {
+      "path": "editors/cursor/default/astro.png",
+      "sha256": "590e09ea339aceeeff8cd9ade46a68c62f2411de82dd78913d6f2d1f43917c89"
+    },
+    "astro-logo": {
+      "path": "logos/astro.png",
+      "sha256": "984a8d5856e561a0e19e2f8fa503f09e31780384f4ad63b727c8c23bd677770d"
+    },
+    "astro-mono": {
+      "path": "mono/astro.png",
+      "sha256": "839a0785a736519cb97ec947105c1292cf88ba05b48e0c9315e957447262bf5b"
+    },
+    "astro-mono-cursor": {
+      "path": "editors/cursor/mono/astro.png",
+      "sha256": "94aa9c9375a511793f652a1e0d891309a6dba147082c44d4f2f4fe7e28896650"
+    },
+    "astro-mono-taxcode": {
+      "path": "editors/taxcode/mono/astro.png",
+      "sha256": "48ea06a583b894c05221f34f46055bde28d2cb7b754b5ab291e49a85ce8fdf4e"
+    },
+    "astro-mono-vscode": {
+      "path": "editors/vscode/mono/astro.png",
+      "sha256": "68486ca643ba3bd915dc2e5e28258e5920d53be3bdfcd03a4444f557e14bfe2f"
+    },
+    "astro-outline": {
+      "path": "outline/astro.png",
+      "sha256": "7e418a4322022852c0bdeaf50ac5c2b4842129a18758723c48fe76424d2afaa1"
+    },
+    "astro-outline-cursor": {
+      "path": "editors/cursor/outline/astro.png",
+      "sha256": "9e67da3deb89c920500a1b250ca85d57323106fff7f7edd1f3bfd932d3fc62d4"
+    },
+    "astro-outline-taxcode": {
+      "path": "editors/taxcode/outline/astro.png",
+      "sha256": "631975d89e85421be9a9a89ff937522c998e7233078e6a6e3c07f088d1435cd1"
+    },
+    "astro-outline-vscode": {
+      "path": "editors/vscode/outline/astro.png",
+      "sha256": "268c60880076fb80e2463ef3f973128629e5eca43e4285b56d166e5c56317350"
+    },
+    "astro-taxcode": {
+      "path": "editors/taxcode/default/astro.png",
+      "sha256": "ba2fd4081f486b67375656debb0ae7fed7121e4edcc1e22641bb66235f72fa79"
+    },
+    "astro-vscode": {
+      "path": "editors/vscode/default/astro.png",
+      "sha256": "d1f722bd3b92e1b045f4c11a34e95f218a1de7b63de6c1ed5c309d73c88166bc"
+    },
     "bash": {
       "path": "default/bash.png",
       "sha256": "d944031eec31719b9030bfe1710a40f5c1a458d400780aa209238595392d9f60"
@@ -1237,6 +1374,74 @@
       "path": "editors/vscode/default/elixir.png",
       "sha256": "7c112a6e00b96e7ba70d42107c20badf037b345d646998fdefba32051d17fe99"
     },
+    "elm": {
+      "path": "default/elm.png",
+      "sha256": "dc62488ee6d95a0d29c884a9de80460006cb28c076329fc8d63627eddcc1a644"
+    },
+    "elm-card": {
+      "path": "card/elm.png",
+      "sha256": "b658573ceb0ecc9599e6dc5dd96d42c56e243b8aea1df7d17545fb86c3095131"
+    },
+    "elm-card-cursor": {
+      "path": "editors/cursor/card/elm.png",
+      "sha256": "68d3e3850a571610859d8cb818f86faa17e0fa48a5a7568ec0ed41b03443f01e"
+    },
+    "elm-card-taxcode": {
+      "path": "editors/taxcode/card/elm.png",
+      "sha256": "3c71b73c91a15b2d8e653c56973590aafa234133f88ec8b27b89963ed7d16f74"
+    },
+    "elm-card-vscode": {
+      "path": "editors/vscode/card/elm.png",
+      "sha256": "97e0da93cf2f11336e0948066d9427912ba12dc8b2a1c67cf06f8294c09aae90"
+    },
+    "elm-cursor": {
+      "path": "editors/cursor/default/elm.png",
+      "sha256": "d9723dcee1d1cb43e914c6da21f9e29fbe10c03b593c5da0f3edcd9ec59d0169"
+    },
+    "elm-logo": {
+      "path": "logos/elm.png",
+      "sha256": "82a3e63e18a3b08f3b43cbe3a97f8f11bc19ef8694ec496732433c40714115bb"
+    },
+    "elm-mono": {
+      "path": "mono/elm.png",
+      "sha256": "1e62695e5681cec9deeb6551ecb79ffd7ae4a30ea41074a2210fb0702e7acd97"
+    },
+    "elm-mono-cursor": {
+      "path": "editors/cursor/mono/elm.png",
+      "sha256": "086506ad8a3cc48feb4f5788a8c62519f44ef349569d1620e22c7f7b57c00802"
+    },
+    "elm-mono-taxcode": {
+      "path": "editors/taxcode/mono/elm.png",
+      "sha256": "da28fc7183eabe35a4a47131ce1d3df7c1d9e5c9b5b2e19a81d5ad896a550c84"
+    },
+    "elm-mono-vscode": {
+      "path": "editors/vscode/mono/elm.png",
+      "sha256": "91c6a0dc12108a28f81cee072124f14a4062f18a11e314397d34404376e52268"
+    },
+    "elm-outline": {
+      "path": "outline/elm.png",
+      "sha256": "da929bce98949a0739a040426d090e981e8ec651ac2ea7ad3aedb029a503542f"
+    },
+    "elm-outline-cursor": {
+      "path": "editors/cursor/outline/elm.png",
+      "sha256": "e31932b21b286e08663b8cb4c209273319326422f35079fa31da4848fa0f2a8a"
+    },
+    "elm-outline-taxcode": {
+      "path": "editors/taxcode/outline/elm.png",
+      "sha256": "82c8cce25a2ea8237ce367799b68e866c03c1e809b073168a15c2fdb8a2c1bbe"
+    },
+    "elm-outline-vscode": {
+      "path": "editors/vscode/outline/elm.png",
+      "sha256": "d6618a27e856c682f4745d9460bab24e892d9398b037549b4d7767fcb3c26f00"
+    },
+    "elm-taxcode": {
+      "path": "editors/taxcode/default/elm.png",
+      "sha256": "ab0d3da7eb5222562705263fe0e9de437b871e595b135f588d8b2b4745f964ac"
+    },
+    "elm-vscode": {
+      "path": "editors/vscode/default/elm.png",
+      "sha256": "f63a6825e4941990282d32ac5fca27f9a6d985c4f83c5eb5cbf377206562cd74"
+    },
     "erlang": {
       "path": "default/erlang.png",
       "sha256": "714474e2bd8e0eafaf9f9e0497ccd833ce4b17cf81a11b75d57001ebb95fb10d"
@@ -1440,6 +1645,142 @@
     "fsharp-vscode": {
       "path": "editors/vscode/default/fsharp.png",
       "sha256": "bc25ca26ec9d9b2ceb044683c6251c0b075ce9e3f01415f27980f938c338d6d2"
+    },
+    "gdscript": {
+      "path": "default/gdscript.png",
+      "sha256": "3644188aa1be3adeb2651d66bc176f62085223ea165be694d058e49ac9c2527b"
+    },
+    "gdscript-card": {
+      "path": "card/gdscript.png",
+      "sha256": "a8a469439a5d14649f72d676ad35b60fc2fa994565cebf08be159f627fda3983"
+    },
+    "gdscript-card-cursor": {
+      "path": "editors/cursor/card/gdscript.png",
+      "sha256": "04e32abd8d16de01844b51917d8ffd889e1108901f6fc835eef1eebd9ccef912"
+    },
+    "gdscript-card-taxcode": {
+      "path": "editors/taxcode/card/gdscript.png",
+      "sha256": "e6911eebbbd2ac1ce9048fbd43c25110fb4dfbb8602f950af538bdc5ae19bfc2"
+    },
+    "gdscript-card-vscode": {
+      "path": "editors/vscode/card/gdscript.png",
+      "sha256": "ccdb0b66f921300cc4203e806690d3ce7662efccc1410bef019af7cd7e9047b1"
+    },
+    "gdscript-cursor": {
+      "path": "editors/cursor/default/gdscript.png",
+      "sha256": "6ddddd3a8673f4d312a51103b0d84f8d486f2d47baf37b7e53e89cccf54cade4"
+    },
+    "gdscript-logo": {
+      "path": "logos/gdscript.png",
+      "sha256": "75481573fcd0182579c7d43244519310667a2ff0acad4006447795582fa15c9b"
+    },
+    "gdscript-mono": {
+      "path": "mono/gdscript.png",
+      "sha256": "c6ee85de673f33f8b83258fe3c9b45ceeee594a985687a6336ba756e5437afb6"
+    },
+    "gdscript-mono-cursor": {
+      "path": "editors/cursor/mono/gdscript.png",
+      "sha256": "fd8ed12aae8a2a318d8c75ebae23fe8334ee7446af044ef006a17b9282063e88"
+    },
+    "gdscript-mono-taxcode": {
+      "path": "editors/taxcode/mono/gdscript.png",
+      "sha256": "9b31c007270b6b4dcaa587e9f6b67a6fe0583a4e7294f41984d0f239b0547ab0"
+    },
+    "gdscript-mono-vscode": {
+      "path": "editors/vscode/mono/gdscript.png",
+      "sha256": "2eb9f84a5d48fecfea8ede52b808735850cd78648f24bdad6be9f982f3e339da"
+    },
+    "gdscript-outline": {
+      "path": "outline/gdscript.png",
+      "sha256": "fe2cab08654e7c3bac3af1a4516dceded16c0801d00d8f280b64b4c3cdafde70"
+    },
+    "gdscript-outline-cursor": {
+      "path": "editors/cursor/outline/gdscript.png",
+      "sha256": "0c8c608882edb094503f4003aaedf8907926724acb22f7b78603430b489743d3"
+    },
+    "gdscript-outline-taxcode": {
+      "path": "editors/taxcode/outline/gdscript.png",
+      "sha256": "98237ae59648930357a8abb87d99dda2da4fb90bb2f77b6112467cb9dd0727bf"
+    },
+    "gdscript-outline-vscode": {
+      "path": "editors/vscode/outline/gdscript.png",
+      "sha256": "471618a74f21d5ae4582967e5799ae7df5ac4af0c41749f5899f98a5c5ccc93e"
+    },
+    "gdscript-taxcode": {
+      "path": "editors/taxcode/default/gdscript.png",
+      "sha256": "de5acd90446a0318c33216ccae3bad3a845b06ca0ceaf2d9a6387b284e7c33a6"
+    },
+    "gdscript-vscode": {
+      "path": "editors/vscode/default/gdscript.png",
+      "sha256": "ba94ba0efd56dd504704b529b2b070fefe96445ca3a17a10ed4244f340ab6a70"
+    },
+    "gleam": {
+      "path": "default/gleam.png",
+      "sha256": "15fa477d6e269ec7b9e878e9ed749e6573fb8239b17a03984f770a2080dbc515"
+    },
+    "gleam-card": {
+      "path": "card/gleam.png",
+      "sha256": "98db80493600fac4ebafc5f35653fcfe24fd623e62060813439fe0b89a67538c"
+    },
+    "gleam-card-cursor": {
+      "path": "editors/cursor/card/gleam.png",
+      "sha256": "7e0f77e784bdffcbef4c2c0f9759a37b086a49f59541db5f10843c0a3b32cc68"
+    },
+    "gleam-card-taxcode": {
+      "path": "editors/taxcode/card/gleam.png",
+      "sha256": "c3d68c2fcb35ec808c153ae9bf974113de14f1b821f40a34ac69b35126f0dab0"
+    },
+    "gleam-card-vscode": {
+      "path": "editors/vscode/card/gleam.png",
+      "sha256": "4bb8770fe5ef56610623aeec316425b3062790989080322b6dd883585684f72a"
+    },
+    "gleam-cursor": {
+      "path": "editors/cursor/default/gleam.png",
+      "sha256": "d921ce7bde210d51df513d510040019aac822d00763b0fd00bf6799d0e6a8069"
+    },
+    "gleam-logo": {
+      "path": "logos/gleam.png",
+      "sha256": "328dd3d934eab7c9c40683ae4613a404d4d170fd7da3798b3c864257be456c21"
+    },
+    "gleam-mono": {
+      "path": "mono/gleam.png",
+      "sha256": "adfaf471a0667e4cb109ad536b11c86e41827d496eee1d16ee4e317c053fedad"
+    },
+    "gleam-mono-cursor": {
+      "path": "editors/cursor/mono/gleam.png",
+      "sha256": "14182105e575bee8dad82b58b444f1d4e64ad9d6f0cc26ebabc18d59ec85bb7e"
+    },
+    "gleam-mono-taxcode": {
+      "path": "editors/taxcode/mono/gleam.png",
+      "sha256": "6fa46c8b7615753add38ee288ffc574b7480ffc926468df07a5b389fd684300e"
+    },
+    "gleam-mono-vscode": {
+      "path": "editors/vscode/mono/gleam.png",
+      "sha256": "c97b739ec1724f7c3ff721e370fc3b105af74a86c77e3e4f825c9ded99facb2a"
+    },
+    "gleam-outline": {
+      "path": "outline/gleam.png",
+      "sha256": "da20f8f0054bae2c48609c1eb84c700f18b12348f617a84bf991e125538bba99"
+    },
+    "gleam-outline-cursor": {
+      "path": "editors/cursor/outline/gleam.png",
+      "sha256": "f41d6807d1f0bfa6b1f306e681c40dcc74f9950ce7aea741b4b7c0fd1ffbfd12"
+    },
+    "gleam-outline-taxcode": {
+      "path": "editors/taxcode/outline/gleam.png",
+      "sha256": "15f1e4688f1089cf09a540222e0a7641d815e2fef7a8db422b5d7d375e35feac"
+    },
+    "gleam-outline-vscode": {
+      "path": "editors/vscode/outline/gleam.png",
+      "sha256": "1e87fc90944e0cccb92c7e482a02799659a46e7e7e73ae665bf6eaa3e0ade626"
+    },
+    "gleam-taxcode": {
+      "path": "editors/taxcode/default/gleam.png",
+      "sha256": "892d0ccd48a75adff5aa638cf82834215b073ffc3f5450f0e8b8a9b8edc6da3d"
+    },
+    "gleam-vscode": {
+      "path": "editors/vscode/default/gleam.png",
+      "sha256": "24c6437505e339e1f167fbbb78dcb3e094acd78d74f21e3d0970df98dfd393ff"
     },
     "go": {
       "path": "default/go.png",
@@ -1712,6 +2053,74 @@
     "haskell-vscode": {
       "path": "editors/vscode/default/haskell.png",
       "sha256": "08203fe919a4626d6bf09b3248174b9d8f59b968f202773fb74a00a94c0ad17e"
+    },
+    "haxe": {
+      "path": "default/haxe.png",
+      "sha256": "bb5d3abef0de091f34adbf80b357704478c12b47743c3a632c22b7cc9f013fe8"
+    },
+    "haxe-card": {
+      "path": "card/haxe.png",
+      "sha256": "7a60fef2a5bf4bf73afc0f3c3c31b426de4e738f016a66c66ebd69afd0974bb0"
+    },
+    "haxe-card-cursor": {
+      "path": "editors/cursor/card/haxe.png",
+      "sha256": "2b8dde92c63a0d40384b4f3e3e9b9ff2dc1569e77d65457805e915ba511596af"
+    },
+    "haxe-card-taxcode": {
+      "path": "editors/taxcode/card/haxe.png",
+      "sha256": "88f6b8ac0d890fa3fc65c69e09c8f4c727ded86c0647ebb1438c3debec556018"
+    },
+    "haxe-card-vscode": {
+      "path": "editors/vscode/card/haxe.png",
+      "sha256": "49ac2c26e10a34572221f90b5e37c23f85293cfddf44717996416316c6734abb"
+    },
+    "haxe-cursor": {
+      "path": "editors/cursor/default/haxe.png",
+      "sha256": "f2608d27bfb5457450f32d31216c02d55cc9bf5dedc7f3364667cbc712f1e5d2"
+    },
+    "haxe-logo": {
+      "path": "logos/haxe.png",
+      "sha256": "6543d659a3d05172be89d1311bf13b5c5ad4e84054581a4a6782b3759b88f7b3"
+    },
+    "haxe-mono": {
+      "path": "mono/haxe.png",
+      "sha256": "ba5b81695eaf730a4d1893c1e3ea79fcee52b8d6e90e3582ada9b0010cac281d"
+    },
+    "haxe-mono-cursor": {
+      "path": "editors/cursor/mono/haxe.png",
+      "sha256": "d5ff3d59191fd324de1366b9f7dbbc70fd85c46b08201cae78dba841d249f9ab"
+    },
+    "haxe-mono-taxcode": {
+      "path": "editors/taxcode/mono/haxe.png",
+      "sha256": "4ce4e547176cc75dd6cbd108a54fd713c73cfdf948194373f6d48414f803db8f"
+    },
+    "haxe-mono-vscode": {
+      "path": "editors/vscode/mono/haxe.png",
+      "sha256": "2c5b0d75dc72dd1f6cf11b2632351895abec4662e88a8e0e0be1454619fd621c"
+    },
+    "haxe-outline": {
+      "path": "outline/haxe.png",
+      "sha256": "48252f4c81824918beec66cea7eead9126b10318fc729ba431c301aee7a42698"
+    },
+    "haxe-outline-cursor": {
+      "path": "editors/cursor/outline/haxe.png",
+      "sha256": "e245fe8ce1e3976d4ffb630969ac673aa2c2d478238930d661029eb3e1ff5f80"
+    },
+    "haxe-outline-taxcode": {
+      "path": "editors/taxcode/outline/haxe.png",
+      "sha256": "5a70fea00a56b7b761052a56d6e35d8b1aff7a0d0f8422f5d5cc8e6dde9c6ebb"
+    },
+    "haxe-outline-vscode": {
+      "path": "editors/vscode/outline/haxe.png",
+      "sha256": "2e91f49e8f06da02a4bd7581b73bcd3204fa8d31eaada57639b26e729d969d06"
+    },
+    "haxe-taxcode": {
+      "path": "editors/taxcode/default/haxe.png",
+      "sha256": "61a8679b41cf01fca8160aab2fcc3d8fb263c055813e5994033f35d0fd89124a"
+    },
+    "haxe-vscode": {
+      "path": "editors/vscode/default/haxe.png",
+      "sha256": "433d71325d5cb05b898b41a2a3fc61dbf030bcb2ba12365a762f1f839b161eae"
     },
     "hcl": {
       "path": "default/hcl.png",
@@ -2385,6 +2794,74 @@
       "path": "editors/vscode/default/markdown.png",
       "sha256": "5a2798f65dfd52b9b7d3472c64d4d97385fa8ff53a4986d8e434375e69f22e09"
     },
+    "matlab": {
+      "path": "default/matlab.png",
+      "sha256": "9f07d9fba337b4d70b5e7622bc10136dad79329404365b312c94a16f89e84c7d"
+    },
+    "matlab-card": {
+      "path": "card/matlab.png",
+      "sha256": "a06878d4c9784f207a15149299ae41ba43054eb65916b5260657d36be7d12e9d"
+    },
+    "matlab-card-cursor": {
+      "path": "editors/cursor/card/matlab.png",
+      "sha256": "db52d5c859ebd7bc11a9accde8cd1e7a97b223bba3c79618954910d8db68a269"
+    },
+    "matlab-card-taxcode": {
+      "path": "editors/taxcode/card/matlab.png",
+      "sha256": "ae13932d4c0ab789e90aa1d80a7e58ee8dc5617436e4ef4fc11bf9986aae5777"
+    },
+    "matlab-card-vscode": {
+      "path": "editors/vscode/card/matlab.png",
+      "sha256": "1900193e9dd434f2ed3b3b3017ecec9a57c6364487ad23435efc1b24ef59ee74"
+    },
+    "matlab-cursor": {
+      "path": "editors/cursor/default/matlab.png",
+      "sha256": "af863edb5d5cfd3d7bef30eb97373ba802dfce248ed14878f2e5b541bc6e4e11"
+    },
+    "matlab-logo": {
+      "path": "logos/matlab.png",
+      "sha256": "49151b54f24264f43e8dfdb9dd4fda4ffaa41f36e7efdf4eb6f99d57e50838ca"
+    },
+    "matlab-mono": {
+      "path": "mono/matlab.png",
+      "sha256": "4568635a70d6a03b6cd6a20bdbd9d035372f9d16981fabf8494e37e79cbb7b65"
+    },
+    "matlab-mono-cursor": {
+      "path": "editors/cursor/mono/matlab.png",
+      "sha256": "de2627bcae0a7f35931b238cd6c19be129ca3b77fa2b5b382b06aca57162cf38"
+    },
+    "matlab-mono-taxcode": {
+      "path": "editors/taxcode/mono/matlab.png",
+      "sha256": "fa8be618a2aa97d58203cf517e49312a01f3433bc4fd6be9b1a97380138aac9f"
+    },
+    "matlab-mono-vscode": {
+      "path": "editors/vscode/mono/matlab.png",
+      "sha256": "3fbda1ea8e4fce8fa224c357cc6a7a3b437b898fdbefd971ee8e024e3fe678a3"
+    },
+    "matlab-outline": {
+      "path": "outline/matlab.png",
+      "sha256": "183e71de3a1ac28bec73ff92a08b5e4de4eb2c49ac19e01cc277c470b71b04a3"
+    },
+    "matlab-outline-cursor": {
+      "path": "editors/cursor/outline/matlab.png",
+      "sha256": "9e9c2f1c73f5aff545227c683cb98817687f488b3226ec1ab6c0dee1cddfae63"
+    },
+    "matlab-outline-taxcode": {
+      "path": "editors/taxcode/outline/matlab.png",
+      "sha256": "fbb57170b911c2ac72aff5a1aec1b1711828fd3b51461d3cd311e7f5a9ad5e6f"
+    },
+    "matlab-outline-vscode": {
+      "path": "editors/vscode/outline/matlab.png",
+      "sha256": "69cb859af50ea03d07827ff7a3f37e913ca9e9b3e0d623ecd1ea0090b4c2899c"
+    },
+    "matlab-taxcode": {
+      "path": "editors/taxcode/default/matlab.png",
+      "sha256": "8f30788407f251f37bf05c51b2c3e297c4769337091859312ceb50ab072612ec"
+    },
+    "matlab-vscode": {
+      "path": "editors/vscode/default/matlab.png",
+      "sha256": "cb9a01df1e0022a73a49bfbcb1c5c915e29a2d38e31e40fee3280cbc9b503686"
+    },
     "nim": {
       "path": "default/nim.png",
       "sha256": "de0cf3e0f51d65c3a5825368dc66238f2f7da136bad7b403b9f4fff385bc7c52"
@@ -2452,6 +2929,74 @@
     "nim-vscode": {
       "path": "editors/vscode/default/nim.png",
       "sha256": "8435e9c9a9e8e79aa4ce2357b934acbd0c4da5555ee49a422ce6319375cb7230"
+    },
+    "nix": {
+      "path": "default/nix.png",
+      "sha256": "07dc59bcfbdff08452d3c1e71f920228d1016d6ff84c1736e5c9eac05740efc9"
+    },
+    "nix-card": {
+      "path": "card/nix.png",
+      "sha256": "9a636124eb7d43aa37e73ef627357836696cd9621bca3a1ba8c2e668083aaf44"
+    },
+    "nix-card-cursor": {
+      "path": "editors/cursor/card/nix.png",
+      "sha256": "c3f091dcc1eaf071f406db9d22e73f4a950f1ca188848b14bc6c32cd686fdf07"
+    },
+    "nix-card-taxcode": {
+      "path": "editors/taxcode/card/nix.png",
+      "sha256": "c4fb3ebb32bf23f3eb703e010db9b6c5e4390a1644ed1dbf1ea2e1546ef378d7"
+    },
+    "nix-card-vscode": {
+      "path": "editors/vscode/card/nix.png",
+      "sha256": "effc2ff2fdfd63b42dbab7fe5699988679df70b410ca427c3373d24f89d113ff"
+    },
+    "nix-cursor": {
+      "path": "editors/cursor/default/nix.png",
+      "sha256": "a1852d89a010b213bbee6329045ea54937e33c274e122eba9eb853955dad5133"
+    },
+    "nix-logo": {
+      "path": "logos/nix.png",
+      "sha256": "e905b24b5816db6588f4783e746ea0096d51c0b4d26b4634a81dec523c287ea3"
+    },
+    "nix-mono": {
+      "path": "mono/nix.png",
+      "sha256": "f3e920d86b677f4c9177d1add656f6b20901f1fc649bef461af0e07f30ec0d61"
+    },
+    "nix-mono-cursor": {
+      "path": "editors/cursor/mono/nix.png",
+      "sha256": "cec3631ec8748d29cdc45ce5cb397e4d97b26afbeafc3df58ab3647af470b98e"
+    },
+    "nix-mono-taxcode": {
+      "path": "editors/taxcode/mono/nix.png",
+      "sha256": "95cffc79e588dbd98e226d3edb7f058dea3aff4d7c4aeb81ec19ff201c7be473"
+    },
+    "nix-mono-vscode": {
+      "path": "editors/vscode/mono/nix.png",
+      "sha256": "6abeea16fbf3bd253d7ba8540c87aefab96d8ec2dd2e3c0218d971d378d98864"
+    },
+    "nix-outline": {
+      "path": "outline/nix.png",
+      "sha256": "8cb8e6c636b02052ae399f0529244321287ff55971a70e321aaf301642f1d3af"
+    },
+    "nix-outline-cursor": {
+      "path": "editors/cursor/outline/nix.png",
+      "sha256": "9c982176d2d0558707a486cf258961a90fafa878b0ebff5a1fc59da364f99524"
+    },
+    "nix-outline-taxcode": {
+      "path": "editors/taxcode/outline/nix.png",
+      "sha256": "28c671279fd34234a1c94b8ffd6d86585cdef729cb505011ccaee9efc4316f9e"
+    },
+    "nix-outline-vscode": {
+      "path": "editors/vscode/outline/nix.png",
+      "sha256": "4ee7c19f60f4c291b0345f67259907179638d89772e2e056ba404d448d6d3743"
+    },
+    "nix-taxcode": {
+      "path": "editors/taxcode/default/nix.png",
+      "sha256": "f056c52fafb7a542a6c8d4e9b600f29ccf79afc89481d3302e9810695bb8b3b2"
+    },
+    "nix-vscode": {
+      "path": "editors/vscode/default/nix.png",
+      "sha256": "582755db614dddece4763523d3cdd318d4e55c8ad0eb69f5146b8b73b4ed0da4"
     },
     "objectivec": {
       "path": "default/objectivec.png",
@@ -2793,6 +3338,142 @@
       "path": "editors/vscode/default/powershell.png",
       "sha256": "6612d03d2324f5e6cff708516eeeb9119fd27a1ee1286e2cd65b281a8c5be9ba"
     },
+    "prisma": {
+      "path": "default/prisma.png",
+      "sha256": "7c70dae1db9c28c6a46e19fa9f24bc4ae3bdc01f9327d9624445cad143506269"
+    },
+    "prisma-card": {
+      "path": "card/prisma.png",
+      "sha256": "e8ff5a4ec51059db4481a3bcfeac1a53094d7057f45562e7ff64b18a11e13eae"
+    },
+    "prisma-card-cursor": {
+      "path": "editors/cursor/card/prisma.png",
+      "sha256": "9356905ac953c1f989fb1bfcbae23c4561f444681b819bbfe01649c96b4e646f"
+    },
+    "prisma-card-taxcode": {
+      "path": "editors/taxcode/card/prisma.png",
+      "sha256": "f8e783ad6f372d908740100257f71f7a52ec7a305a4c8acab9cfe89f385d19f3"
+    },
+    "prisma-card-vscode": {
+      "path": "editors/vscode/card/prisma.png",
+      "sha256": "443aa3c1a7eec413b71823382010cb23974b506a57b924aad8c9ee7b640a601b"
+    },
+    "prisma-cursor": {
+      "path": "editors/cursor/default/prisma.png",
+      "sha256": "51203a1679ebd55012562abb7f91cf1dfefd1b084eecf1fc9a9be794d24f0530"
+    },
+    "prisma-logo": {
+      "path": "logos/prisma.png",
+      "sha256": "71f189800c2db157535daa173f4b51b3f5d6f4f551fda204fd0f4972328b29ac"
+    },
+    "prisma-mono": {
+      "path": "mono/prisma.png",
+      "sha256": "354c79f3264b17a7ef8e58f3e8cb83c42d3a1c81f5bcad0f1dcbc5e71138bed3"
+    },
+    "prisma-mono-cursor": {
+      "path": "editors/cursor/mono/prisma.png",
+      "sha256": "339479f28ddf1a5cec9779fb58664c396617a1bd37bc8fe9fea8d22be127ae16"
+    },
+    "prisma-mono-taxcode": {
+      "path": "editors/taxcode/mono/prisma.png",
+      "sha256": "932534d5c9def651d7f41d16b0748c79ecaf147b9c3cc3abf3362bb71eded016"
+    },
+    "prisma-mono-vscode": {
+      "path": "editors/vscode/mono/prisma.png",
+      "sha256": "138ca6d1e3012f2a5160b68c24da6ad19d8527a873326b12c6c60b53c185642f"
+    },
+    "prisma-outline": {
+      "path": "outline/prisma.png",
+      "sha256": "d741e2e3cfeda1ee2837b3b39c1442fff377273124a562872f07a4c7feec796a"
+    },
+    "prisma-outline-cursor": {
+      "path": "editors/cursor/outline/prisma.png",
+      "sha256": "769c660fbdf38724db7ff80bb2da87874c91544f224e58065f54209aee21b5b9"
+    },
+    "prisma-outline-taxcode": {
+      "path": "editors/taxcode/outline/prisma.png",
+      "sha256": "f45ea75da0f54e8ee2b41fb24d95911a1c32b112224a19ddf5bd60359049f2a2"
+    },
+    "prisma-outline-vscode": {
+      "path": "editors/vscode/outline/prisma.png",
+      "sha256": "ae7c6eb45413324652dc08efb74c255c7884ffbdeca5c022fcc56273acfdbc9d"
+    },
+    "prisma-taxcode": {
+      "path": "editors/taxcode/default/prisma.png",
+      "sha256": "151fb00b7f97359f5d5e654a7d5c19c46d8875a84c734d5068ffafdd098b46db"
+    },
+    "prisma-vscode": {
+      "path": "editors/vscode/default/prisma.png",
+      "sha256": "b9c3ce307eb62eb463d0439101f885cae157b36939cf2f89b74c5ad155b2fb09"
+    },
+    "prolog": {
+      "path": "default/prolog.png",
+      "sha256": "e7e4b0dec526c636999163e278e1555f75f03c224831f4d91243d4042ae01d9e"
+    },
+    "prolog-card": {
+      "path": "card/prolog.png",
+      "sha256": "fbc8692582eea58693ddc3f4c3aba92edfb500a3648fb22acfa75bf409c85a8e"
+    },
+    "prolog-card-cursor": {
+      "path": "editors/cursor/card/prolog.png",
+      "sha256": "7ea468ed0a92c60ddd7302bdfcc4371b10dccd808d7f9af94da186234a43e6ae"
+    },
+    "prolog-card-taxcode": {
+      "path": "editors/taxcode/card/prolog.png",
+      "sha256": "1aa8f5239d2bebeab55161e6cf22fed8fb802457ca25459a0385edd3fe93dd3d"
+    },
+    "prolog-card-vscode": {
+      "path": "editors/vscode/card/prolog.png",
+      "sha256": "ba2cf0d6caa0a2e8697c1c96264e72c1ec847195500ad2e4f6a46492c358513b"
+    },
+    "prolog-cursor": {
+      "path": "editors/cursor/default/prolog.png",
+      "sha256": "64a2feb0e050e28eb5e9926300d615e0eddeac918bdf4c43dd9de76a61b34218"
+    },
+    "prolog-logo": {
+      "path": "logos/prolog.png",
+      "sha256": "b5b386351bdf2f34be9d6315c4933ab9534e5848711ec183deaabd6b1d7bd173"
+    },
+    "prolog-mono": {
+      "path": "mono/prolog.png",
+      "sha256": "cf8c577011dea5717db4e4e7d5ba18154661aa1b866215f81c2f015cdc5cdb68"
+    },
+    "prolog-mono-cursor": {
+      "path": "editors/cursor/mono/prolog.png",
+      "sha256": "a7dc85f32c73a2295749d6267db3b486f99847e90275477e12e97b5fe94f12ee"
+    },
+    "prolog-mono-taxcode": {
+      "path": "editors/taxcode/mono/prolog.png",
+      "sha256": "7b42c883c584b89e53efdc1389e75a647769eb2eb92dc9fa9d3dd863fb89ea6a"
+    },
+    "prolog-mono-vscode": {
+      "path": "editors/vscode/mono/prolog.png",
+      "sha256": "764857d99296ebeb7744b1a9efcbf361eb38c58f6f57d504bc51e437803a0a61"
+    },
+    "prolog-outline": {
+      "path": "outline/prolog.png",
+      "sha256": "ddaa77cfcfe09757c3b3468bd55297698f86417ea9ed1c9b9bbab802f2234db7"
+    },
+    "prolog-outline-cursor": {
+      "path": "editors/cursor/outline/prolog.png",
+      "sha256": "156ad45e5664e57f1fc26b68eb85dc0287d4528a9aedb6c36279f24ae0cf823a"
+    },
+    "prolog-outline-taxcode": {
+      "path": "editors/taxcode/outline/prolog.png",
+      "sha256": "7ea8f3e9d2735c61b0293fc6bd507e821ad8fb1b25cf800f4660854f04518292"
+    },
+    "prolog-outline-vscode": {
+      "path": "editors/vscode/outline/prolog.png",
+      "sha256": "4bbe19d7bd29e57b2b24a32d676f6478a8a17fb6d2e8c67968eb144598c82c7a"
+    },
+    "prolog-taxcode": {
+      "path": "editors/taxcode/default/prolog.png",
+      "sha256": "08f4c42888fc40fc991ecdb5c63fbaa4c6a6a79ed439e7ee8e2edf522270d2e6"
+    },
+    "prolog-vscode": {
+      "path": "editors/vscode/default/prolog.png",
+      "sha256": "d7ce39894a779e1e2e1edabeb6fd5313ccd59dc347d4e326e4c08da032d9e086"
+    },
     "python": {
       "path": "default/python.png",
       "sha256": "ae93243303a75fb6f61f613efe1d7feeb5c21152c49667919198f63ff1c6a031"
@@ -2928,6 +3609,74 @@
     "r-vscode": {
       "path": "editors/vscode/default/r.png",
       "sha256": "8690c6b11f4ed0d33a19b98eaa50aadcd1abcaa8cb1ade35a0e9930c0ac1493a"
+    },
+    "racket": {
+      "path": "default/racket.png",
+      "sha256": "5ce8ac2d6a57f35c48e66dd9a5b3930b375a82e8aba6cbc648192036f4a8e8d7"
+    },
+    "racket-card": {
+      "path": "card/racket.png",
+      "sha256": "523c5e04c45e0ef14c6ca2a00e0fbdca0e6b5ae2ceb12a037f563213cdc6d760"
+    },
+    "racket-card-cursor": {
+      "path": "editors/cursor/card/racket.png",
+      "sha256": "2d4933d9c3c358994e8113d5169cd1f29872879c227d47534a73fe986b10d97b"
+    },
+    "racket-card-taxcode": {
+      "path": "editors/taxcode/card/racket.png",
+      "sha256": "7a453023fce194e1c32fb8a49d5db9e703cc81a51b01d152c13f8f5f0fc49890"
+    },
+    "racket-card-vscode": {
+      "path": "editors/vscode/card/racket.png",
+      "sha256": "cc5b211935d26ac77298575f06a341336093a130e7dee2cb982dd96da9abf551"
+    },
+    "racket-cursor": {
+      "path": "editors/cursor/default/racket.png",
+      "sha256": "9917b60766e58a344b79eb6b4f942bdcf0e00d012a7979ab53879bcc20c714fa"
+    },
+    "racket-logo": {
+      "path": "logos/racket.png",
+      "sha256": "51d92156696d748daa7010c7c9b104639e8bd3479c1e68f3f16271da4e417420"
+    },
+    "racket-mono": {
+      "path": "mono/racket.png",
+      "sha256": "997d5bd6fe120c772b5e1729076f6125ba74ece5c244b8b4152de138a0a8a5b8"
+    },
+    "racket-mono-cursor": {
+      "path": "editors/cursor/mono/racket.png",
+      "sha256": "08a6e0638863caa035588ab83c411b00ca7a1a382d1304fbfc25edf9569e6132"
+    },
+    "racket-mono-taxcode": {
+      "path": "editors/taxcode/mono/racket.png",
+      "sha256": "af2dfe97032314abbd26db0bd17cc6b687c072879b23227a4c87b96833a79332"
+    },
+    "racket-mono-vscode": {
+      "path": "editors/vscode/mono/racket.png",
+      "sha256": "696ef9a34d31339ecd51f83cfc20555d888f17cc88734a2419ce7dc8d4c90424"
+    },
+    "racket-outline": {
+      "path": "outline/racket.png",
+      "sha256": "a3d97bebebb90ca9cd7c3964596b5d246db6c4c4a931430eeb3430a852cb1b20"
+    },
+    "racket-outline-cursor": {
+      "path": "editors/cursor/outline/racket.png",
+      "sha256": "287c6bf2d99b1c558f7dd81d2dfadc02c680b62fd31aa1be2fb09366b36f436c"
+    },
+    "racket-outline-taxcode": {
+      "path": "editors/taxcode/outline/racket.png",
+      "sha256": "3d08cf5aa4bfa604a1d980de8d53a305c93e6fa6fa338318b844923cb54d7bff"
+    },
+    "racket-outline-vscode": {
+      "path": "editors/vscode/outline/racket.png",
+      "sha256": "e63aa3faefa51194cb254221669f844f2c9aed292270f04d24234a8912d5d669"
+    },
+    "racket-taxcode": {
+      "path": "editors/taxcode/default/racket.png",
+      "sha256": "fe79dbcab9048ed76c00e06cf7fc8b93cb4c5cb7fda9cc0fc29b1c3711030271"
+    },
+    "racket-vscode": {
+      "path": "editors/vscode/default/racket.png",
+      "sha256": "a0cccffea1ecdcd2744a7f004822de735250b58c9698850e3dff34cfcb06474d"
     },
     "react": {
       "path": "default/react.png",

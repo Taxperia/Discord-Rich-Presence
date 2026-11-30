@@ -19,7 +19,7 @@ export type AssetManifest = {
 export const ASSET_BASE_URL = "https://raw.githubusercontent.com/Taxperia/Discord-Rich-Presence/master/src/image/rich-presence/";
 export const MANIFEST_URL = `${ASSET_BASE_URL}manifest.json`;
 export const CODE_META: LanguageMeta = { name: "Code", assetKey: "code", outlineAssetKey: "code-outline" };
-const AMBIGUOUS_EXTENSIONS = new Set(["m", "fs"]);
+const AMBIGUOUS_EXTENSIONS = new Set(["m", "fs", "pl"]);
 const owns = (value: object, key: string) => Object.prototype.hasOwnProperty.call(value, key);
 const record = (value: unknown): value is Record<string, any> => !!value && typeof value === "object" && !Array.isArray(value);
 const key = (value: unknown): value is string => typeof value === "string" && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(value);

@@ -78,7 +78,12 @@ test('extension precedence, language IDs, unknown languages, and editor detectio
     assert.equal(resolveLanguage(manifest, 'Dockerfile', 'dockerfile').name, 'Docker');
     assert.equal(resolveLanguage(manifest, 'file.bash', 'shellscript').name, 'Bash');
     assert.equal(resolveLanguage(manifest, 'file.m', 'objective-c').name, 'Objective-C');
-    assert.equal(resolveLanguage(manifest, 'file.m', 'matlab').name, 'Matlab');
+    assert.equal(resolveLanguage(manifest, 'file.m', 'matlab').name, 'MATLAB');
+    assert.equal(resolveLanguage(manifest, 'rules.pl', 'prolog').name, 'Prolog');
+    assert.equal(resolveLanguage(manifest, 'script.pl', 'perl').name, 'Perl');
+    assert.equal(resolveLanguage(manifest, 'script.pl', 'plaintext').name, 'Perl');
+    assert.equal(resolveLanguage(manifest, 'rules.prolog', 'plaintext').name, 'Prolog');
+    assert.equal(resolveLanguage(manifest, 'scene.gd', 'plaintext').name, 'GDScript');
     assert.equal(resolveLanguage(manifest, 'shader.fs', 'glsl').name, 'Glsl');
     assert.equal(resolveLanguage(manifest, 'file.xyz', 'newlang').assetKey, 'code');
     assert.equal(resolveLanguage(manifest, 'constructor', 'constructor').assetKey, 'code');

@@ -1,171 +1,129 @@
-# Discord Coding Presence
+# ![Discord Coding Presence](src/image/readme/cover.webp)
 
-A VS Code / Cursor / TaxCode extension that shows your coding activity on Discord.
+**Show what you're coding on Discord.** Share your active file, workspace, language artwork, and elapsed editing time from **Cursor**, **VS Code**, or **TaxCode**.
 
-[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-blue)](https://marketplace.visualstudio.com/items?itemName=Taxperia.cursor-presence)
-[![Open VSX](https://img.shields.io/badge/Open%20VSX-Marketplace-orange)](https://open-vsx.org/extension/Taxperia/cursor-presence)
+[![Visual Studio Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-5d54a4)](https://marketplace.visualstudio.com/items?itemName=Taxperia.cursor-presence)
+[![Open VSX Registry](https://img.shields.io/badge/Open%20VSX-Registry-a95646)](https://open-vsx.org/extension/Taxperia/cursor-presence)
 
-## Features
+[Quick start](#quick-start) · [Artwork](#artwork) · [Privacy](#privacy) · [Settings](#settings) · [Troubleshooting](#troubleshooting)
 
-- Shows current file name on Discord
-- Shows workspace name
-- Detects and displays programming language (50+ languages)
-- Ten artwork modes including filled text, outline, language logos, Neon Mono, and geometric Tech Cards with optional embedded editor logos
-- GitHub-hosted artwork and a cached, remotely refreshed language catalog
-- English and Turkish Rich Presence messages
-- Privacy mode and customizable Details / State text
-- Automatic protection for sensitive file names with customizable wildcard patterns
-- Tracks elapsed time
-- Configurable idle detection that can show an idle status or clear the activity
-- Workspace exclusion patterns for projects that should never be published
-- Auto-connect with progressive reconnect delays
-- Status bar connection indicator with quick controls for enable, pause, privacy, reconnect, and settings
+## Quick start
 
-## Artwork Modes
+1. Open the **Discord desktop app** and leave it running.
+2. Open **Extensions** in your editor and install **Discord Coding Presence** (`Taxperia.cursor-presence`). Use VS Code 1.74 or later, Cursor, or a plugin-enabled TaxCode edition.
+3. Open a file in your editor and check the activity on your Discord profile. Click **Discord RPC** in the editor status bar to pause, change privacy mode, or reconnect.
 
-The extension supports the following large-image settings:
+### Install from a VSIX
 
-| Setting | Artwork |
-|---|---|
-| `editor` | Detected editor's icon |
-| `languageText` | Filled language text |
-| `languageTextEditor` | Filled language text with the editor icon in the corner |
-| `languageOutline` | Outlined language text |
-| `languageOutlineEditor` | Outlined language text with the editor icon in the corner |
-| `languageLogo` | Language logo, falling back to filled text if unavailable |
-| `languageMono` | Bright monospace text with a language-colored neon glow and coding grid |
-| `languageMonoEditor` | Neon Mono with the detected editor logo embedded in the corner |
-| `languageCard` | Supplied transparent technology frame, recolored to match the active language, with large white text |
-| `languageCardEditor` | Color-matched Tech Card with the detected editor logo embedded in the lower-right corner |
+In the Command Palette, run **Extensions: Install from VSIX...** and select the `.vsix` file. Use a package from [GitHub Releases](https://github.com/Taxperia/Discord-Rich-Presence/releases) or [build one locally](#development).
 
-| Neon Mono | Tech Card |
-|---|---|
-| ![Neon Mono JavaScript with Cursor](src/image/readme/neon-mono-javascript-cursor.png) | ![Tech Card Code with Visual Studio Code](src/image/readme/tech-card-code-vscode.png) |
+TaxCode also supports `taxcode --install-extension path/to/cursor-presence.vsix`. Check that your edition allows third-party extensions. The extension detects TaxCode automatically. [TaxCode editions](https://github.com/Taxperia/TaxCode#editions)
 
-The optional small editor badge uses Discord's native `small_image` field.
-Discord controls its placement and shape. Embedded-icon modes omit that
-separate badge. There is no glass-style setting.
+## Discord preview
 
-## Installation
+![Discord activity showing Cursor, the active package.json file, the workspace name, and an elapsed timer](src/image/screenshot.png)
 
-### Cursor (Recommended)
+*Discord capture with Cursor and editor-icon artwork.*
 
-Open Cursor → Extensions → Search "Cursor Discord Rich Presence" → Install
+## Artwork
 
-### VS Code
+Choose from ten large-image modes for 66 language IDs. Use `cursorDiscord.largeImageMode` to select a language design or your editor's icon.
 
-Open VS Code → Extensions → Search "Cursor Discord Rich Presence" → Install
+![JavaScript samples for Filled Text, Outline, Language Logo, Neon Mono, and Tech Card, plus the Cursor editor icon](src/image/readme/artwork-gallery.png)
 
-### TaxCode
+| Artwork | Setting | With an embedded editor icon |
+| --- | --- | --- |
+| Filled Text | `languageText` | `languageTextEditor` |
+| Outline | `languageOutline` | `languageOutlineEditor` |
+| Language Logo | `languageLogo` | |
+| Neon Mono | `languageMono` | `languageMonoEditor` |
+| Tech Card | `languageCard` | `languageCardEditor` |
+| Editor Icon | `editor` | |
 
-Use a plugin-enabled [TaxCode edition](https://github.com/Taxperia/TaxCode#editions).
-Open Extensions and search for `Taxperia.cursor-presence` (Discord Coding
-Presence), or run **Extensions: Install from VSIX...** from the Command Palette
-to install a locally built release. The CLI equivalent is:
+![TypeScript Tech Cards with the Cursor, VS Code, and TaxCode icons embedded in the lower-right corners](src/image/readme/editor-gallery.png)
 
-```powershell
-taxcode --install-extension path/to/cursor-presence.vsix
+The TypeScript cards above use `languageCardEditor`. For compatible modes with a separate badge, `cursorDiscord.showSmallEditorIcon` lets Discord draw the editor icon beside the large image. `languageLogo` falls back to Filled Text when a logo is unavailable.
+
+The catalog includes JavaScript, TypeScript, Python, Rust, Go, HTML, CSS, Vue, Svelte, JSX, and TSX. The latest additions are Astro, Elm, GDScript, Gleam, Haxe, MATLAB, Nix, Prisma Schema, Prolog, and Racket. [Full language and file extension catalog](src/image/rich-presence/catalog.json)
+
+## Privacy
+
+- **Hide names** with **Discord RPC: Toggle Privacy Mode**. The default activity then shows the language and a private workspace label. In custom templates, `{file}` and `{workspace}` become private labels.
+- **Hide sensitive file names automatically.** The default patterns cover `.env*`, `*.pem`, `*.key`, `*credentials*`, and `*secret*`. Matching names are replaced with a private label while the workspace can stay visible.
+- **Exclude entire projects** by matching a workspace name or full path with `cursorDiscord.disabledWorkspacePatterns`. The extension clears the activity when you open a file in a matching workspace.
+- **Pause temporarily** from the status bar or with **Discord RPC: Pause Presence**. Use **Resume Presence** to start sharing again.
+
+To hide names, exclude workspaces with a `client-` prefix, and clear your Discord activity after two idle minutes, add these entries to your `settings.json`.
+
+```json
+{
+  "cursorDiscord.privacyMode": true,
+  "cursorDiscord.disabledWorkspacePatterns": ["client-*"],
+  "cursorDiscord.idleTimeout": 120,
+  "cursorDiscord.idleBehavior": "clear"
+}
 ```
-
-TaxCode is detected automatically using its application name or `taxcode` URI
-scheme. All ten artwork modes use its white icon where an editor logo is shown.
-No separate extension or Discord application ID is needed. Builds that disable
-third-party extensions must allow this extension before it can run.
-
-TaxCode artwork and GitHub-hosted images are available starting with version
-1.1.3. Use that version or newer for these features.
-
-### Manual Installation
-
-1. Download the latest `.vsix` from [GitHub Releases](https://github.com/Taxperia/Discord-Rich-Presence/releases)
-2. Open Cursor/VS Code
-3. Press `Ctrl+Shift+P`
-4. Type "Extensions: Install from VSIX..."
-5. Select the downloaded `.vsix` file
-6. Restart
 
 ## Settings
 
-`Ctrl+Shift+P` → "Preferences: Open Settings" → search `cursorDiscord`:
+Run **Discord RPC: Open Settings** or search for `cursorDiscord` in editor settings. Each key below uses the `cursorDiscord.` prefix in `settings.json`.
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `enabled` | `true` | Enable or disable Rich Presence |
-| `language` | `"auto"` | Use the editor language, English, or Turkish |
-| `largeImageMode` | `"languageText"` | Choose the editor logo, text, outline, language logo, Neon Mono, or Tech Card artwork |
-| `privacyMode` | `false` | Hide file and workspace names |
-| `showSmallEditorIcon` | `true` | Show the detected editor as Discord's small badge in compatible modes |
-| `showWorkspace` | `true` | Show workspace name on Discord |
-| `showFileName` | `true` | Show current file name on Discord |
-| `showLanguage` | `true` | Show programming language on Discord |
-| `showElapsedTime` | `true` | Show elapsed time on Discord |
-| `idleTimeout` | `300` | Seconds without editor activity before becoming idle; use `0` to disable automatic detection |
-| `idleBehavior` | `"idle"` | Show an idle presence or clear the Discord activity while idle |
-| `hideSensitiveFiles` | `true` | Automatically hide common secret, credential, environment, and key file names |
-| `hiddenFilePatterns` | sensitive defaults | File-name wildcard patterns hidden from Discord |
-| `disabledWorkspacePatterns` | `[]` | Workspace name or full-path wildcard patterns where activity is cleared |
-| `customDetails` | `""` | Custom Details template |
-| `customState` | `""` | Custom State template |
-| `idleMessage` | `""` | Custom idle message; empty uses the selected language |
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `enabled` | `true` | Publish Rich Presence. |
+| `language` | `"auto"` | Follow the editor display language, or select `"en"` or `"tr"`. |
+| `largeImageMode` | `"languageText"` | Select an [artwork mode](#artwork). |
+| `showSmallEditorIcon` | `true` | Show the native Discord editor badge in compatible modes. |
+| `showFileName` | `true` | Include the active file name in the default Details text. |
+| `showWorkspace` | `true` | Include the workspace name in the default State text. |
+| `showLanguage` | `true` | Use language-specific artwork and include the language in the default Privacy Mode Details text. |
+| `showElapsedTime` | `true` | Show elapsed editing time. |
+| `privacyMode` | `false` | Hide file and workspace names. |
+| `hideSensitiveFiles` | `true` | Hide file names that match `hiddenFilePatterns`. |
+| `hiddenFilePatterns` | [Built-in patterns](#privacy) | Match file names using `*` and `?` wildcards. |
+| `disabledWorkspacePatterns` | `[]` | Match workspace names or full paths using `*` and `?` wildcards. |
+| `idleTimeout` | `300` | Become idle after this many seconds. Use `0` to disable the idle timer. |
+| `idleBehavior` | `"idle"` | Show idle activity with `"idle"` or remove it with `"clear"`. |
+| `idleMessage` | `""` | Override the localized idle message. |
+| `customDetails` | `""` | Replace the default Details line. |
+| `customState` | `""` | Replace the default State line. |
 
-Custom Details and State support `{file}`, `{workspace}`, `{language}`, and
-`{app}` variables. Privacy mode replaces file and workspace variables with
-private labels.
+### Custom activity text
 
-## Commands
+Use `{file}`, `{workspace}`, `{language}`, and `{app}` in the two activity lines. This example pairs Neon Mono artwork with the language and editor name.
 
-| Command | Description |
-|---------|-------------|
-| `Discord RPC: Open Settings` | Open all extension settings |
-| `Discord RPC: Show Quick Menu` | Open status-bar controls |
-| `Discord RPC: Pause Presence` | Temporarily clear activity without disconnecting |
-| `Discord RPC: Resume Presence` | Resume activity and reset the idle timer |
-| `Discord RPC: Toggle Privacy Mode` | Toggle global privacy mode |
-| `Discord RPC: Reconnect` | Reconnect to Discord |
-| `Discord RPC: Disconnect` | Disconnect from Discord |
-
-## Supported Languages
-
-JavaScript, TypeScript, Python, Java, C++, C, C#, Go, Rust, Ruby, PHP, Swift, Kotlin, HTML, CSS, SCSS, JSON, Markdown, YAML, XML, SQL, Shell, Bash, PowerShell, Docker, TOML, Vue, Svelte, JSX, TSX, Lua, Dart, R, Elixir, Haskell, Scala, Solidity, Terraform, Zig, Julia, F#, Objective-C, Objective-C++, Perl, Groovy, OCaml, Nim, Fortran, Visual Basic, Crystal, COBOL and more.
-
-## Requirements
-
-- Cursor, VS Code 1.74 or higher, or a compatible plugin-enabled TaxCode edition
-- Discord desktop app (running)
-
-## Technical Details
-
-- Uses raw Discord IPC Protocol (no external dependencies)
-- Uses local Discord IPC (named pipes on Windows and Unix sockets on macOS/Linux) instead of WebSocket
-- Scans Discord IPC channels `0` through `9` and prevents duplicate reconnect attempts
-- Uses the active file's owning folder in multi-root workspaces
-- Runs in the local UI extension host so Discord IPC stays on the desktop during remote workspace sessions
-- Sends ping every 30 seconds to keep connection alive
-- Artwork is served from public GitHub URLs; no per-image Developer Portal upload is needed
-- The language catalog refreshes in the background every six hours, with cached and bundled fallbacks
-- See [artwork folders, adding languages, and deployment order](src/image/rich-presence/README.md)
-
-Run `npm run test:taxcode` on Windows to check activation, commands, editor
-detection, and artwork selection in the installed TaxCode extension host.
-The test uses an isolated profile with Rich Presence disabled. It does not
-verify Discord rendering or install into your normal TaxCode profile. For a
-custom installation path, run:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-taxcode.ps1 -TaxCodePath "C:\path\to\TaxCode.exe"
+```json
+{
+  "cursorDiscord.largeImageMode": "languageMonoEditor",
+  "cursorDiscord.customDetails": "Working in {language}",
+  "cursorDiscord.customState": "{app} | {workspace}"
+}
 ```
 
-Extension activation, commands, local UI hosting, TaxCode detection, and
-TypeScript artwork selection were verified in TaxCode 1.139.2 on Windows.
+### Command Palette
 
-## Contributing
+Search for **Discord RPC** to find **Show Quick Menu**, **Open Settings**, **Pause Presence**, **Resume Presence**, **Toggle Privacy Mode**, **Reconnect**, and **Disconnect**.
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
+## Troubleshooting
 
-## License
+| Symptom | What to check |
+| --- | --- |
+| **Discord RPC** says disconnected | Open Discord desktop, then run **Discord RPC: Reconnect**. The extension connects through local Discord IPC. |
+| Connected, but the activity is missing | Open a file, resume presence if paused, and check `disabledWorkspacePatterns`. Check whether Discord is sharing your activity. [Discord activity settings](https://support.discord.com/hc/en-us/articles/7931156448919-Activity-Sharing-on-Discord-FAQ) |
+| Details appear without artwork | Check access to GitHub from the machine running Discord. Discord loads the artwork from public GitHub URLs. [Artwork and caching](src/image/rich-presence/README.md#hosting-and-refresh) |
+| Presence disappears after inactivity | Check `idleBehavior` and `idleTimeout`. Editor activity resumes sharing after an idle clear. |
 
-[Apache License 2.0](LICENSE)
+## Development
+
+```sh
+npm ci
+npm run build
+npm test
+npx @vscode/vsce package
+```
+
+The extension uses local Discord IPC on Windows, macOS, and Linux. It runs in the local UI extension host for remote workspaces and uses the active file's owning folder in multi-root workspaces. The language catalog refreshes from GitHub every six hours and falls back to cached or bundled data.
+
+On Windows, run `npm run readme:assets` to regenerate the two artwork galleries from the catalog images. Run `npm run test:taxcode` for an isolated TaxCode smoke test covering activation, commands, editor detection, and artwork selection.
+
+[Artwork maintenance](src/image/rich-presence/README.md) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/Taxperia/Discord-Rich-Presence/issues) · [Apache License 2.0](LICENSE)

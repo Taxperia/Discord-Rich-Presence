@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1] - 2026-11-30
+
+- Add Rich Presence artwork for Astro, Elm, GDScript, Gleam, Haxe, MATLAB, Nix, Prisma Schema, Prolog, and Racket, including editor variants for Cursor, VS Code, and TaxCode.
+- Use the editor's language mode to distinguish Perl and Prolog in `.pl` files.
+- Refresh the README with artwork galleries, installation steps, privacy examples, and troubleshooting.
+
 ## [1.1.7] - 2026-10-06
 
 ### Fixed

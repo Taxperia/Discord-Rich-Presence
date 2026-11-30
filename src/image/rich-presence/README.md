@@ -99,7 +99,7 @@ artwork so older cached manifests continue to work.
 2. Add the language ID to `catalog.json`, including its display name,
    `assetKey`, `outlineAssetKey` and optional `logoAssetKey`. Add file extension
    mappings without the leading dot. Unambiguous extensions take priority;
-   ambiguous `.m` and `.fs` files prefer the editor's language ID.
+   ambiguous `.m`, `.fs` and `.pl` files prefer the editor's language ID.
 3. Run `npm run assets:manifest` to regenerate paths and SHA-256 hashes.
 4. Run `npm run assets:check` and `npm test`, then publish both the images and
    manifest to the public repository.
@@ -134,7 +134,5 @@ unchanged and excluded from the generated manifest. Its embedded badge is
 sized to match the visible Cursor and VS Code glyphs (about 80px high on the
 512px canvas).
 
-The product README does not use simulated Discord screenshots. The files in
-`src/image/readme` are historical design mockups and are not evidence of the
-extension's actual appearance. Real Discord screenshots should be captured and
-verified before being added to the product README.
+The product README compares catalog images in its artwork galleries and uses a
+Discord capture to show how an activity appears on a profile.

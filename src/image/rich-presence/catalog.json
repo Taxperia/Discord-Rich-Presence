@@ -333,6 +333,66 @@
       "assetKey": "cobol",
       "outlineAssetKey": "cobol-outline",
       "logoAssetKey": "cobol-logo"
+    },
+    "astro": {
+      "name": "Astro",
+      "assetKey": "astro",
+      "outlineAssetKey": "astro-outline",
+      "logoAssetKey": "astro-logo"
+    },
+    "elm": {
+      "name": "Elm",
+      "assetKey": "elm",
+      "outlineAssetKey": "elm-outline",
+      "logoAssetKey": "elm-logo"
+    },
+    "gdscript": {
+      "name": "GDScript",
+      "assetKey": "gdscript",
+      "outlineAssetKey": "gdscript-outline",
+      "logoAssetKey": "gdscript-logo"
+    },
+    "gleam": {
+      "name": "Gleam",
+      "assetKey": "gleam",
+      "outlineAssetKey": "gleam-outline",
+      "logoAssetKey": "gleam-logo"
+    },
+    "haxe": {
+      "name": "Haxe",
+      "assetKey": "haxe",
+      "outlineAssetKey": "haxe-outline",
+      "logoAssetKey": "haxe-logo"
+    },
+    "matlab": {
+      "name": "MATLAB",
+      "assetKey": "matlab",
+      "outlineAssetKey": "matlab-outline",
+      "logoAssetKey": "matlab-logo"
+    },
+    "nix": {
+      "name": "Nix",
+      "assetKey": "nix",
+      "outlineAssetKey": "nix-outline",
+      "logoAssetKey": "nix-logo"
+    },
+    "prisma": {
+      "name": "Prisma Schema",
+      "assetKey": "prisma",
+      "outlineAssetKey": "prisma-outline",
+      "logoAssetKey": "prisma-logo"
+    },
+    "prolog": {
+      "name": "Prolog",
+      "assetKey": "prolog",
+      "outlineAssetKey": "prolog-outline",
+      "logoAssetKey": "prolog-logo"
+    },
+    "racket": {
+      "name": "Racket",
+      "assetKey": "racket",
+      "outlineAssetKey": "racket-outline",
+      "logoAssetKey": "racket-logo"
     }
   },
   "extensions": {
@@ -401,7 +461,16 @@
     "vb": "vb",
     "cr": "crystal",
     "cob": "cobol",
-    "cbl": "cobol"
+    "cbl": "cobol",
+    "astro": "astro",
+    "elm": "elm",
+    "gd": "gdscript",
+    "gleam": "gleam",
+    "hx": "haxe",
+    "nix": "nix",
+    "prisma": "prisma",
+    "prolog": "prolog",
+    "rkt": "racket"
   },
   "editors": {
     "vscode": {

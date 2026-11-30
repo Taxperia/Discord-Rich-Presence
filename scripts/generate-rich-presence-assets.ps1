@@ -23,7 +23,7 @@ $vscodeLogoReference = Join-Path $editorLogoDirectory "vscode-reference.png"
 $taxcodeLogoReference = Join-Path $PSScriptRoot "..\src\image\rich-presence\editors\taxcode\iconwhite.png"
 $techCardTemplatePath = Join-Path $PSScriptRoot "assets\style-references\transparent-blue-tech-frame.png"
 
-$assets = @(
+$legacyAssets = @(
     @{ Key = "code";       Text = "CODE";     Color = "#E6E6E6" },
     @{ Key = "javascript"; Text = "JS";       Color = "#F7DF1E" },
     @{ Key = "typescript"; Text = "TS";       Color = "#3178C6" },
@@ -81,6 +81,19 @@ $assets = @(
     @{ Key = "cobol";      Text = "COBOL";    Color = "#005CA5" }
 )
 
+$assets = $legacyAssets + @(
+    @{ Key = "astro";    Text = "Astro";    Color = "#FF5D01" },
+    @{ Key = "elm";      Text = "Elm";      Color = "#60B5CC" },
+    @{ Key = "gdscript"; Text = "GDScript"; Color = "#478CBF" },
+    @{ Key = "gleam";    Text = "Gleam";    Color = "#FFAFF3" },
+    @{ Key = "haxe";     Text = "Haxe";     Color = "#EA8220" },
+    @{ Key = "matlab";   Text = "MATLAB";   Color = "#E16737" },
+    @{ Key = "nix";      Text = "Nix";      Color = "#7EBAE4" },
+    @{ Key = "prisma";   Text = "Prisma";   Color = "#87D5CB" },
+    @{ Key = "prolog";   Text = "Prolog";   Color = "#F28F3B" },
+    @{ Key = "racket";   Text = "Racket";   Color = "#D44A54" }
+)
+
 $logoAssets = @(
     @{ Key = "javascript"; Class = "javascript-plain";       Color = "#F7DF1E" },
     @{ Key = "typescript"; Class = "typescript-plain";       Color = "#3178C6" },
@@ -132,7 +145,17 @@ $logoAssets = @(
     @{ Key = "fortran";    Class = "fortran-original";       Color = "#734F96" },
     @{ Key = "visualbasic"; Class = "visualbasic-plain";     Color = "#945DB7" },
     @{ Key = "crystal";    Class = "crystal-original";       Color = "#E6E6E6" },
-    @{ Key = "cobol";      Class = "cobol-original";         Color = "#005CA5" }
+    @{ Key = "cobol";      Class = "cobol-original";         Color = "#005CA5" },
+    @{ Key = "astro";      Class = "astro-plain";            Color = "#FF5D01" },
+    @{ Key = "elm";        Class = "elm-plain";              Color = "#60B5CC" },
+    @{ Key = "gdscript";   Class = "godot-plain";            Color = "#478CBF" },
+    @{ Key = "gleam";      Class = "gleam-plain";            Color = "#FFAFF3" },
+    @{ Key = "haxe";       Class = "haxe-plain";             Color = "#EA8220" },
+    @{ Key = "matlab";     Class = "matlab-plain";           Color = "#E16737" },
+    @{ Key = "nix";        Class = "nixos-plain";            Color = "#7EBAE4" },
+    @{ Key = "prisma";     Class = "prisma-plain";           Color = "#87D5CB" },
+    @{ Key = "prolog";     Class = "prolog-plain";           Color = "#F28F3B" },
+    @{ Key = "racket";     Class = "racket-plain";           Color = "#D44A54" }
 )
 
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
@@ -679,7 +702,7 @@ try {
     # v1.1.6 published Mono/Card URLs inside default folders. Keep file mirrors at
     # those URLs so existing cached manifests continue working while new manifests
     # use the dedicated mono/ and card/ folders.
-    foreach ($asset in $assets) {
+    foreach ($asset in $legacyAssets) {
         foreach ($design in "mono", "card") {
             $source = Join-Path $OutputDirectory (Get-RichPresenceAssetPath -Name "$($asset.Key)-$design")
             $legacy = Join-Path $OutputDirectory "default/$($asset.Key)-$design.png"
@@ -723,4 +746,4 @@ New-EditorAssetFromReference -Name "vscode-alt" -ReferencePath $vscodeLogoRefere
 
 New-EditorAssetFromReference -Name "taxcode" -ReferencePath $taxcodeLogoReference
 
-Write-Output "Generated $(($assets.Count * 16) + $generatedLogoCount + 3) catalog assets and $($assets.Count * 8) compatibility mirrors in $([System.IO.Path]::GetFullPath($OutputDirectory))"
+Write-Output "Generated $(($assets.Count * 16) + $generatedLogoCount + 3) catalog assets and $($legacyAssets.Count * 8) compatibility mirrors in $([System.IO.Path]::GetFullPath($OutputDirectory))"
