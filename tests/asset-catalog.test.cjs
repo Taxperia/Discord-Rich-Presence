@@ -14,6 +14,7 @@ function load(file, overrides = {}) {
 }
 const { BUNDLED_MANIFEST: manifest, ASSET_BASE_URL, CODE_META, isAssetManifest, resolveLanguage, resolveEditor, activityAssets } = load('src/asset-catalog.ts');
 const { AssetCatalogLoader, CATALOG_REFRESH_MS } = load('src/asset-catalog-loader.ts');
+const { enum: imageModes } = require('../package.json').contributes.configuration.properties['cursorDiscord.largeImageMode'];
 const clone = value => JSON.parse(JSON.stringify(value));
 const root = path.resolve('src/image/rich-presence');
 const store = cached => ({ get: () => cached, update: async (_key, value) => { cached = value; } });
@@ -28,10 +29,26 @@ test('every manifest image exists, has the correct hash, and lives in its own ca
     assert.equal(fs.readdirSync(root).filter(file => file.endsWith('.png')).length, 0);
 });
 
-test('all ten modes work for every language and all three editors', () => {
+test('the legacy manifest keeps the paths supported by released clients', () => {
+    const legacy = require('../src/image/rich-presence/manifest.json');
+    assert.equal(legacy.schemaVersion, 1);
+    const legacyPath = /^(default|logos|outline|mono|card|editors)\/[a-z0-9_/-]+\.png$/;
+    for (const [key, asset] of Object.entries(legacy.assets)) {
+        assert.match(asset.path, legacyPath);
+        assert.deepEqual({ ...manifest.assets[key] }, asset);
+    }
+    assert.equal(legacy.assets['javascript-pixel'], undefined);
+    assert.equal(legacy.assets['javascript-paper'], undefined);
+});
+
+test('all configured modes work for every language and all three editors', () => {
+    const newDesigns = {
+        languagePixel: 'pixel', languagePixelEditor: 'pixel',
+        languagePaper: 'paper', languagePaperEditor: 'paper',
+    };
     for (const language of [...Object.values(manifest.languages), CODE_META]) {
         for (const editor of Object.values(manifest.editors)) {
-            for (const mode of ['editor', 'languageText', 'languageTextEditor', 'languageOutline', 'languageOutlineEditor', 'languageLogo', 'languageMono', 'languageMonoEditor', 'languageCard', 'languageCardEditor']) {
+            for (const mode of imageModes) {
                 const assets = activityAssets(manifest, language, editor, mode, true);
                 for (const field of ['large_image', 'small_image']) {
                     if (!assets[field]) continue;
@@ -39,9 +56,14 @@ test('all ten modes work for every language and all three editors', () => {
                     const relative = assets[field].slice(ASSET_BASE_URL.length).split('?')[0];
                     assert.ok(fs.existsSync(path.join(root, relative)), relative);
                 }
-                const embedded = ['languageTextEditor', 'languageOutlineEditor', 'languageMonoEditor', 'languageCardEditor'].includes(mode);
+                const embedded = mode.endsWith('Editor');
                 assert.equal(!!assets.small_image, mode !== 'editor' && !embedded);
                 if (embedded) assert.ok(assets.large_image.includes(`/editors/${editor.embeddedKey}/`));
+                if (newDesigns[mode]) {
+                    const directory = embedded ? `editors/${editor.embeddedKey}/` : '';
+                    const relative = assets.large_image.slice(ASSET_BASE_URL.length).split('?')[0];
+                    assert.equal(relative, `${directory}${newDesigns[mode]}/${language.assetKey}.png`);
+                }
                 assert.equal(activityAssets(manifest, language, editor, mode, false).small_image, undefined);
             }
         }
@@ -99,6 +121,15 @@ test('missing logos and embedded variants fall back to usable language images', 
     assert.ok(assets.large_image.includes('/outline/javascript.png'));
     assert.ok(assets.small_image.includes('/editors/taxcode/icon.png'));
     assert.ok(activityAssets(manifest, manifest.languages.toml, manifest.editors.cursor, 'languageLogo', true).large_image.includes('/default/toml.png'));
+    for (const [mode, design] of [['languagePixelEditor', 'pixel'], ['languagePaperEditor', 'paper']]) {
+        const select = () => activityAssets(custom, custom.languages.javascript, custom.editors.taxcode, mode, true);
+        delete custom.assets[`javascript-${design}-taxcode`];
+        assert.ok(select().large_image.startsWith(`${ASSET_BASE_URL}${design}/javascript.png?`));
+        assert.ok(select().small_image.includes('/editors/taxcode/icon.png'));
+        delete custom.assets[`javascript-${design}`];
+        assert.ok(select().large_image.includes('/editors/taxcode/default/javascript.png'));
+        assert.equal(select().small_image, undefined);
+    }
 });
 
 test('TaxCode editions and URI-only branding select TaxCode artwork', () => {
@@ -114,7 +145,7 @@ test('TaxCode editions and URI-only branding select TaxCode artwork', () => {
 
 test('untrusted catalogs reject bad schemas, external paths, bad hashes, and dangling references', () => {
     for (const mutate of [
-        m => { m.schemaVersion = 2; },
+        m => { m.schemaVersion = 1; },
         m => { m.assets.code.path = 'https://example.com/code.png'; },
         m => { m.assets.code.path = 'default/../../code.png'; },
         m => { m.assets.code.sha256 = 'broken'; },
@@ -172,7 +203,7 @@ test('HTTP loader bounds response size and handles bad statuses and malformed JS
         { status: 200, body: 'x'.repeat(1024 * 1024 + 1), error: /exceeds 1 MB/ },
     ]) {
         const https = { get(url, options, callback) {
-            assert.equal(url, `${ASSET_BASE_URL}manifest.json`);
+            assert.equal(url, `${ASSET_BASE_URL}manifest-v2.json`);
             const request = new EventEmitter();
             request.destroy = error => { request.emit('error', error); request.emit('close'); };
             queueMicrotask(() => {

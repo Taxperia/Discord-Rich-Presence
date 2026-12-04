@@ -92,8 +92,14 @@ test('manifest exposes artwork, privacy, idle, and quick-control settings', () =
     const properties = manifest.contributes.configuration.properties;
     const commands = manifest.contributes.commands.map(command => command.command);
     assert.equal(manifest.version, require('../package-lock.json').packages[''].version);
-    for (const mode of ['languageMono', 'languageMonoEditor', 'languageCard', 'languageCardEditor']) {
-        assert.ok(properties['cursorDiscord.largeImageMode'].enum.includes(mode), mode);
+    const artwork = properties['cursorDiscord.largeImageMode'];
+    for (const mode of ['languageMono', 'languageMonoEditor', 'languageCard', 'languageCardEditor', 'languagePixel', 'languagePixelEditor', 'languagePaper', 'languagePaperEditor']) {
+        const index = artwork.enum.indexOf(mode);
+        assert.notEqual(index, -1, mode);
+        const key = `config.largeImageMode.${mode}`;
+        assert.equal(artwork.enumDescriptions[index], `%${key}%`);
+        assert.ok(require('../package.nls.json')[key], key);
+        assert.ok(require('../package.nls.tr.json')[key], key);
     }
     assert.equal(properties['cursorDiscord.idleTimeout'].default, 300);
     assert.equal(properties['cursorDiscord.idleBehavior'].default, 'idle');

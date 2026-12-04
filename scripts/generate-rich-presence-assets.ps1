@@ -7,6 +7,7 @@ $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "rich-presence-paths.ps1")
 
 Add-Type -AssemblyName System.Drawing
+. (Join-Path $PSScriptRoot "rich-presence-pixel-paper.ps1")
 
 $canvasSize = 512
 $background = [System.Drawing.ColorTranslator]::FromHtml("#090808")
@@ -247,7 +248,8 @@ function Draw-EmbeddedEditorGlyph {
     param(
         [System.Drawing.Graphics]$Graphics,
         [ValidateSet("cursor", "vscode", "taxcode")]
-        [string]$Editor
+        [string]$Editor,
+        [switch]$InsetBadge
     )
 
     $referencePath = switch ($Editor) {
@@ -273,6 +275,11 @@ function Draw-EmbeddedEditorGlyph {
         $destination = if ($Editor -eq "taxcode") {
             [System.Drawing.Rectangle]::new(418, 418, 84, 84)
         } else { [System.Drawing.Rectangle]::new(310, 310, 202, 202) }
+        if ($InsetBadge) {
+            # The VS Code mark sits farther up and left within its reference crop.
+            if ($Editor -eq "vscode") { $destination.Offset(-20, -16) }
+            else { $destination.Offset(-28, -28) }
+        }
         $transparentLow = [System.Drawing.Color]::FromArgb(0, 0, 0)
         $transparentHigh = [System.Drawing.Color]::FromArgb(32, 32, 32)
         if ($Editor -ne "taxcode") { $imageAttributes.SetColorKey($transparentLow, $transparentHigh) }
@@ -697,6 +704,10 @@ try {
         New-TechCardAsset -Name $asset.Key -Text $asset.Text -Color $asset.Color -Editor "cursor"
         New-TechCardAsset -Name $asset.Key -Text $asset.Text -Color $asset.Color -Editor "vscode"
         New-TechCardAsset -Name $asset.Key -Text $asset.Text -Color $asset.Color -Editor "taxcode"
+        foreach ($editor in "", "cursor", "vscode", "taxcode") {
+            New-PixelArcadeAsset -Name $asset.Key -Text $asset.Text -Color $asset.Color -Editor $editor
+            New-PaperFoldAsset -Name $asset.Key -Text $asset.Text -Color $asset.Color -Editor $editor
+        }
     }
 
     # v1.1.6 published Mono/Card URLs inside default folders. Keep file mirrors at
@@ -746,4 +757,4 @@ New-EditorAssetFromReference -Name "vscode-alt" -ReferencePath $vscodeLogoRefere
 
 New-EditorAssetFromReference -Name "taxcode" -ReferencePath $taxcodeLogoReference
 
-Write-Output "Generated $(($assets.Count * 16) + $generatedLogoCount + 3) catalog assets and $($legacyAssets.Count * 8) compatibility mirrors in $([System.IO.Path]::GetFullPath($OutputDirectory))"
+Write-Output "Generated $(($assets.Count * 24) + $generatedLogoCount + 3) catalog assets and $($legacyAssets.Count * 8) compatibility mirrors in $([System.IO.Path]::GetFullPath($OutputDirectory))"

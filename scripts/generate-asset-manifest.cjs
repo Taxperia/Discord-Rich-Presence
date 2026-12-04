@@ -4,6 +4,7 @@ const { createHash } = require('node:crypto');
 
 const root = path.resolve(__dirname, '../src/image/rich-presence');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'catalog.json'), 'utf8'));
+const newDesigns = new Set(['pixel', 'paper']);
 const assets = {};
 function visit(directory) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -20,15 +21,18 @@ function visit(directory) {
             (parts[0] === 'default' || (parts[0] === 'editors' && parts[2] === 'default'));
         if (legacyDesignMirror) continue;
         let key;
-        if (parts[0] === 'default') key = stem;
-        else if (parts[0] === 'logos') key = `${stem}-logo`;
+        if (parts[0] === 'default') {
+            if (parts.length !== 2) throw new Error(`Unrecognized default asset path: ${relative}`);
+            key = stem;
+        } else if (parts[0] === 'logos') key = `${stem}-logo`;
         else if (parts[0] === 'outline') key = `${stem}-outline`;
         else if (parts[0] === 'mono') key = `${stem}-mono`;
         else if (parts[0] === 'card') key = `${stem}-card`;
+        else if (newDesigns.has(parts[0]) && parts.length === 2) key = `${stem}-${parts[0]}`;
         else if (parts[0] === 'editors' && catalog.editors[parts[1]]) {
             if (parts.length === 3 && stem === 'icon') key = catalog.editors[parts[1]].assetKey;
             else {
-                const suffix = { default: '', outline: '-outline', mono: '-mono', card: '-card' }[parts[2]];
+                const suffix = { default: '', outline: '-outline', mono: '-mono', card: '-card', pixel: '-pixel', paper: '-paper' }[parts[2]];
                 if (suffix === undefined) throw new Error(`Unrecognized editor asset path: ${relative}`);
                 key = `${stem}${suffix}-${parts[1]}`;
             }
@@ -52,11 +56,25 @@ for (const editor of Object.values(catalog.editors)) {
 for (const key of ['code', 'code-outline']) {
     if (!assets[key]) throw new Error(`Missing fallback asset: ${key}`);
 }
-const manifest = JSON.stringify({ ...catalog, assets: Object.fromEntries(Object.entries(assets).sort(([a], [b]) => a.localeCompare(b))) }, null, 2) + '\n';
-const output = path.join(root, 'manifest.json');
-if (process.argv.includes('--check')) {
-    if (!fs.existsSync(output) || fs.readFileSync(output, 'utf8') !== manifest) {
-        throw new Error('Manifest is out of date. Run npm run assets:manifest.');
+const sortedAssets = Object.entries(assets).sort(([a], [b]) => a.localeCompare(b));
+// Released clients use manifest.json and accept only the original category paths.
+const legacyAssets = sortedAssets.filter(([, asset]) => {
+    const [folder, , editorDesign] = asset.path.split('/');
+    return !newDesigns.has(folder) && !(folder === 'editors' && newDesigns.has(editorDesign));
+});
+
+function writeManifest(file, schemaVersion, entries) {
+    const manifest = JSON.stringify({ ...catalog, schemaVersion, assets: Object.fromEntries(entries) }, null, 2) + '\n';
+    const output = path.join(root, file);
+    if (process.argv.includes('--check')) {
+        if (!fs.existsSync(output) || fs.readFileSync(output, 'utf8') !== manifest) {
+            throw new Error(`${file} is out of date. Run npm run assets:manifest.`);
+        }
+    } else {
+        fs.writeFileSync(output, manifest);
     }
-} else fs.writeFileSync(output, manifest);
-console.log(`Validated ${Object.keys(assets).length} assets and ${Object.keys(catalog.languages).length} languages.`);
+}
+
+writeManifest('manifest.json', 1, legacyAssets);
+writeManifest('manifest-v2.json', 2, sortedAssets);
+console.log(`Validated ${sortedAssets.length} assets (${legacyAssets.length} in v1) and ${Object.keys(catalog.languages).length} languages.`);

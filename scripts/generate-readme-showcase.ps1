@@ -24,9 +24,8 @@ function New-RoundedRectanglePath {
 }
 
 function Save-ArtworkGallery {
-    param([string]$FileName, [array]$Samples)
+    param([string]$FileName, [array]$Samples, [int]$Columns = 3)
 
-    $columns = 3
     $rows = [int][Math]::Ceiling($Samples.Count / $columns)
     $margin = 34
     $gap = 22
@@ -100,13 +99,15 @@ function Save-ArtworkGallery {
     }
 }
 
-Save-ArtworkGallery -FileName 'artwork-gallery.png' -Samples @(
+Save-ArtworkGallery -FileName 'artwork-gallery.png' -Columns 4 -Samples @(
     @{ Label = 'Filled Text'; Key = 'javascript' }
     @{ Label = 'Outline'; Key = 'javascript-outline' }
     @{ Label = 'Language Logo'; Key = 'javascript-logo' }
+    @{ Label = 'Editor Icon'; Key = 'cube_2d_dark' }
     @{ Label = 'Neon Mono'; Key = 'javascript-mono' }
     @{ Label = 'Tech Card'; Key = 'javascript-card' }
-    @{ Label = 'Editor Icon'; Key = 'cube_2d_dark' }
+    @{ Label = 'Pixel Arcade'; Key = 'javascript-pixel' }
+    @{ Label = 'Paper Fold'; Key = 'javascript-paper' }
 )
 
 Save-ArtworkGallery -FileName 'editor-gallery.png' -Samples @(

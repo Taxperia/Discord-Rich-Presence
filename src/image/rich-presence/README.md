@@ -9,12 +9,15 @@ required. The Discord application ID is still used for the IPC connection.
 ```text
 rich-presence/
   catalog.json                   # Editable language IDs, extensions and editors
-  manifest.json                  # Generated catalog, image paths and hashes
+  manifest.json                  # Generated catalog for older clients
+  manifest-v2.json               # Generated catalog with all artwork styles
   default/                       # Filled text artwork
   logos/                         # Language logos: javascript.png, ...
   outline/                       # Styled/outlined font: javascript.png, ...
   mono/                          # Neon Mono artwork: javascript.png, ...
   card/                          # Tech Card artwork: javascript.png, ...
+  pixel/                         # Pixel Arcade artwork: javascript.png, ...
+  paper/                         # Paper Fold artwork: javascript.png, ...
   editors/
     vscode/
       icon.png
@@ -22,25 +25,31 @@ rich-presence/
       outline/                   # Outlined text with embedded VS Code logo
       mono/                      # Neon Mono with embedded VS Code logo
       card/                      # Tech Card with embedded VS Code logo
+      pixel/                     # Pixel Arcade with embedded VS Code logo
+      paper/                     # Paper Fold with embedded VS Code logo
     cursor/
       icon.png
       default/
       outline/
       mono/
       card/
+      pixel/
+      paper/
     taxcode/
       icon.png
       default/
       outline/
       mono/
       card/
+      pixel/
+      paper/
 ```
 
 The `outline` directory is the alternate font style. A native Discord small
 badge uses `editors/<editor>/icon.png`; Discord controls its circular shape.
 Embedded modes use the editor-specific images and omit that separate badge.
 TaxCode is detected from its app name or `taxcode` URI scheme. Plugin-enabled
-TaxCode editions use the same extension and all ten artwork modes. The local
+TaxCode editions use the same extension and all 14 artwork modes. The local
 UI extension host keeps Discord IPC on the desktop in remote workspaces too.
 
 | Setting | Image path example |
@@ -55,12 +64,20 @@ UI extension host keeps Discord IPC on the desktop in remote workspaces too.
 | languageMonoEditor | editors/cursor/mono/javascript.png |
 | languageCard | card/javascript.png |
 | languageCardEditor | editors/cursor/card/javascript.png |
+| languagePixel | pixel/javascript.png |
+| languagePixelEditor | editors/cursor/pixel/javascript.png |
+| languagePaper | paper/javascript.png |
+| languagePaperEditor | editors/cursor/paper/javascript.png |
 
 Logical keys such as `javascript-outline-cursor` remain in the catalog, but
 resolve to URLs instead of Developer Portal asset names. Languages without a
 logo use their filled text image. If an embedded variant is missing, its plain
 language image is used, with the small editor badge if enabled. Unknown
 languages use the generic code artwork.
+
+Pixel Arcade and Paper Fold live in their own top-level folders. Versions that
+support these styles load `manifest-v2.json`. Older versions refresh from
+`manifest.json` with the artwork they support.
 
 The dedicated `mono` and `card` directories are the canonical locations.
 Files named `*-mono.png` and `*-card.png` under the old `default` directories
@@ -86,16 +103,17 @@ image URLs; a cached catalog does not make remote images available offline.
 The extension requests only the shared manifest, without sending filenames,
 workspace names or language selections to GitHub.
 
-**Deployment order:** publish the folders and `manifest.json` to `master`
+**Deployment order:** publish the artwork folders and both manifests to `master`
 before distributing an extension build that uses these new paths. Until then,
 the new URLs will return 404. Keep existing published paths when adding new
 artwork so older cached manifests continue to work.
 
 ## Adding languages and artwork
 
-1. Add PNGs to the relevant folders. Filled, outlined, Neon Mono and Tech Card
-   base images are generated for built-in languages; logos and embedded editor
-   variants are optional for manually added languages.
+1. Add PNGs to the relevant folders. Filled, outlined, Neon Mono, Tech Card,
+   Pixel Arcade, and Paper Fold base images are generated for built-in
+   languages. Logos and embedded editor variants are optional for manually
+   added languages.
 2. Add the language ID to `catalog.json`, including its display name,
    `assetKey`, `outlineAssetKey` and optional `logoAssetKey`. Add file extension
    mappings without the leading dot. Unambiguous extensions take priority;
@@ -108,20 +126,19 @@ For example, default/zig.png, outline/zig.png and optional logos/zig.png
 map to zig, zig-outline and zig-logo. An editor variant at
 editors/taxcode/outline/zig.png maps to zig-outline-taxcode.
 
-New languages and image variants following schema version 1 become available
+New languages and image variants following the supported manifest schema become available
 after a manifest refresh without rebuilding the extension. New rendering modes
 or changes to the manifest schema still require extension code changes.
 
 ## Generating artwork
 
-Run `npm run assets` to regenerate the built-in set with the #090808
-background and update the manifest. The Neon Mono design uses bold Consolas
+Run `npm run assets` to regenerate the built-in set and update the manifest.
+The Neon Mono design uses bold Consolas
 with a colored glow and grid. Tech Card uses the supplied transparent frame
 verbatim for the CODE card and tints that same frame to each language color.
-To make an
-additional language part of
-that generator, also add its text/color definition and optional logo glyph to
-scripts/generate-rich-presence-assets.ps1.
+Pixel Arcade uses a five-by-seven pixel alphabet, and Paper Fold pairs a cream
+sheet with an accent background. To add a language to the generator, define its
+text, color, and optional logo glyph in `scripts/generate-rich-presence-assets.ps1`.
 
 The original transparent Tech Card frame is stored at
 `scripts/assets/style-references/transparent-blue-tech-frame.png`.

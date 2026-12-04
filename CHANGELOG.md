@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.3.0] - 2026-12-04
+
+- Add Pixel Arcade and Paper Fold artwork, including embedded editor variants for Cursor, VS Code, and TaxCode.
+- Add a versioned artwork catalog for the new designs while preserving catalog refreshes for older releases.
+
 ## [1.2.1] - 2026-11-30
 
 - Add Rich Presence artwork for Astro, Elm, GDScript, Gleam, Haxe, MATLAB, Nix, Prisma Schema, Prolog, and Racket, including editor variants for Cursor, VS Code, and TaxCode.

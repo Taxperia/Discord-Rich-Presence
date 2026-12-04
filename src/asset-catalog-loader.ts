@@ -2,7 +2,7 @@ import * as https from "https";
 import { AssetManifest, BUNDLED_MANIFEST, isAssetManifest, MANIFEST_URL } from "./asset-catalog";
 
 export const CATALOG_REFRESH_MS = 6 * 60 * 60 * 1000;
-const CACHE_KEY = "richPresence.assetCatalog.v1";
+const CACHE_KEY = "richPresence.assetCatalog.v2";
 const MAX_BYTES = 1024 * 1024;
 type Store = { get(key: string): unknown; update(key: string, value: unknown): PromiseLike<void> };
 

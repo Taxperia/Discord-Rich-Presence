@@ -27,9 +27,9 @@ TaxCode also supports `taxcode --install-extension path/to/cursor-presence.vsix`
 
 ## Artwork
 
-Choose from ten large-image modes for 66 language IDs. Use `cursorDiscord.largeImageMode` to select a language design or your editor's icon.
+Choose from 14 large-image modes for 66 language IDs. Use `cursorDiscord.largeImageMode` to select a language design or your editor's icon.
 
-![JavaScript samples for Filled Text, Outline, Language Logo, Neon Mono, and Tech Card, plus the Cursor editor icon](src/image/readme/artwork-gallery.png)
+![JavaScript samples for Filled Text, Outline, Language Logo, Neon Mono, Tech Card, Pixel Arcade, and Paper Fold, plus the Cursor editor icon](src/image/readme/artwork-gallery.png)
 
 | Artwork | Setting | With an embedded editor icon |
 | --- | --- | --- |
@@ -38,6 +38,8 @@ Choose from ten large-image modes for 66 language IDs. Use `cursorDiscord.largeI
 | Language Logo | `languageLogo` | |
 | Neon Mono | `languageMono` | `languageMonoEditor` |
 | Tech Card | `languageCard` | `languageCardEditor` |
+| Pixel Arcade | `languagePixel` | `languagePixelEditor` |
+| Paper Fold | `languagePaper` | `languagePaperEditor` |
 | Editor Icon | `editor` | |
 
 ![TypeScript Tech Cards with the Cursor, VS Code, and TaxCode icons embedded in the lower-right corners](src/image/readme/editor-gallery.png)

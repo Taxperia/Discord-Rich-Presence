@@ -1,4 +1,4 @@
-import bundledManifest from "./image/rich-presence/manifest.json";
+import bundledManifest from "./image/rich-presence/manifest-v2.json";
 
 export type LanguageMeta = {
     name: string;
@@ -7,9 +7,16 @@ export type LanguageMeta = {
     outlineAssetKey: string;
 };
 export type EditorMeta = { name: string; assetKey: string; embeddedKey: string };
-export type LargeImageMode = "editor" | "languageText" | "languageTextEditor" | "languageOutline" | "languageOutlineEditor" | "languageLogo" | "languageMono" | "languageMonoEditor" | "languageCard" | "languageCardEditor";
+export type LargeImageMode =
+    | "editor" | "languageLogo"
+    | "languageText" | "languageTextEditor"
+    | "languageOutline" | "languageOutlineEditor"
+    | "languageMono" | "languageMonoEditor"
+    | "languageCard" | "languageCardEditor"
+    | "languagePixel" | "languagePixelEditor"
+    | "languagePaper" | "languagePaperEditor";
 export type AssetManifest = {
-    schemaVersion: 1;
+    schemaVersion: 2;
     languages: Record<string, LanguageMeta>;
     extensions: Record<string, string>;
     editors: Record<string, EditorMeta>;
@@ -17,9 +24,15 @@ export type AssetManifest = {
 };
 
 export const ASSET_BASE_URL = "https://raw.githubusercontent.com/Taxperia/Discord-Rich-Presence/master/src/image/rich-presence/";
-export const MANIFEST_URL = `${ASSET_BASE_URL}manifest.json`;
+export const MANIFEST_URL = `${ASSET_BASE_URL}manifest-v2.json`;
 export const CODE_META: LanguageMeta = { name: "Code", assetKey: "code", outlineAssetKey: "code-outline" };
 const AMBIGUOUS_EXTENSIONS = new Set(["m", "fs", "pl"]);
+const DESIGN_SUFFIXES: Partial<Record<LargeImageMode, string>> = {
+    languageMono: "mono", languageMonoEditor: "mono",
+    languageCard: "card", languageCardEditor: "card",
+    languagePixel: "pixel", languagePixelEditor: "pixel",
+    languagePaper: "paper", languagePaperEditor: "paper",
+};
 const owns = (value: object, key: string) => Object.prototype.hasOwnProperty.call(value, key);
 const record = (value: unknown): value is Record<string, any> => !!value && typeof value === "object" && !Array.isArray(value);
 const key = (value: unknown): value is string => typeof value === "string" && /^[a-z0-9][a-z0-9_-]{0,79}$/.test(value);
@@ -27,12 +40,12 @@ const name = (value: unknown): value is string => typeof value === "string" && v
 
 // Remote data is only a catalog: no arbitrary hosts, paths or executable content.
 export function isAssetManifest(value: unknown): value is AssetManifest {
-    if (!record(value) || value.schemaVersion !== 1) return false;
+    if (!record(value) || value.schemaVersion !== 2) return false;
     if (![value.assets, value.languages, value.extensions, value.editors].every(record)) return false;
     const hasAsset = (id: unknown) => key(id) && owns(value.assets, id);
     for (const [id, asset] of Object.entries(value.assets)) {
         if (!key(id) || !record(asset) || typeof asset.path !== "string" ||
-            !/^(default|logos|outline|mono|card|editors)\/[a-z0-9_/-]+\.png$/.test(asset.path) ||
+            !/^(default|logos|outline|mono|card|pixel|paper|editors)\/[a-z0-9_/-]+\.png$/.test(asset.path) ||
             asset.path.includes("//") || typeof asset.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(asset.sha256)) return false;
     }
     if (!hasAsset("code") || !hasAsset("code-outline")) return false;
@@ -81,17 +94,15 @@ export function assetUrl(manifest: AssetManifest, assetKey: string): string {
 export function activityAssets(manifest: AssetManifest, language: LanguageMeta, editor: EditorMeta, mode: LargeImageMode, showSmallEditorIcon: boolean): Record<string, string> {
     let selected = language.assetKey;
     let embedded = false;
+    const design = owns(DESIGN_SUFFIXES, mode) ? DESIGN_SUFFIXES[mode] : undefined;
     if (mode === "editor") selected = editor.assetKey;
     else if (mode === "languageLogo") selected = language.logoAssetKey ?? language.assetKey;
     else if (mode === "languageOutline" || mode === "languageOutlineEditor") selected = language.outlineAssetKey;
-    else if (mode === "languageMono" || mode === "languageMonoEditor") {
-        const candidate = `${language.assetKey}-mono`;
-        if (owns(manifest.assets, candidate)) selected = candidate;
-    } else if (mode === "languageCard" || mode === "languageCardEditor") {
-        const candidate = `${language.assetKey}-card`;
+    else if (design) {
+        const candidate = `${language.assetKey}-${design}`;
         if (owns(manifest.assets, candidate)) selected = candidate;
     }
-    if (mode === "languageTextEditor" || mode === "languageOutlineEditor" || mode === "languageMonoEditor" || mode === "languageCardEditor") {
+    if (mode === "languageTextEditor" || mode === "languageOutlineEditor" || (design && mode.endsWith("Editor"))) {
         const candidate = `${selected}-${editor.embeddedKey}`;
         if (owns(manifest.assets, candidate)) { selected = candidate; embedded = true; }
     }
